@@ -1,0 +1,22 @@
+name: Android app
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env: { BUILD_NUMBER: "${{ github.run_number }}", WEB_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/", KEY_PASSWORD: "${{ secrets.KEY_PASSWORD }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Get the signing key, if there is one
+        env: { KEY_BASE64: "${{ secrets.KEY_BASE64 }}" }
+        run: if [ -n "$KEY_BASE64" ]; then echo "$KEY_BASE64" | base64 -d > "$RUNNER_TEMP/key.jks"; echo "KEY_FILE=$RUNNER_TEMP/key.jks" >> "$GITHUB_ENV"; fi
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug bundleRelease
+      - uses: actions/upload-artifact@v4
+        with: { name: wotcha-android, path: "android/app/build/outputs/**/*.a?[bk]" }

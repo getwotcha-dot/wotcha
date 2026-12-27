@@ -1,0 +1,1 @@
+{ "appId": "app.wotcha.friends", "appName": "Wotcha", "webDir": "www", "backgroundColor": "#6d1a35", "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false } }
