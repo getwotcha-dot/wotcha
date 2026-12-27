@@ -29,3 +29,4 @@ img[data-p]:not([src]) { visibility: hidden; } .gonep { visibility: hidden; } .n
 #over > * { z-index: 20; }
 .scroll.stack, .scroll.stack.t { display: flex; flex-direction: column; } .scroll.stack > * { flex: none; } [tabindex="-1"]:focus { outline: none; } .block .btn.sec { background: var(--bg); }
 #app.tinted .rb { background: rgb(255 255 255 / .17); color: #fff; box-shadow: none; } #app.tinted .rb.w { background: #fff; color: var(--burg); } .duo .pp { height: min(70cqh, 62cqw); }
+.looks .pen { position: absolute; top: 7px; right: 7px; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #16141b; display: grid; place-items: center; } .looks button > .pen { justify-items: center; } .looks .pen .i { width: 15px; height: 15px; margin: 0; }

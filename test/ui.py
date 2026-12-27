@@ -61,4 +61,4 @@ async def main():
         await B(a,'Delete your account').click(); await a.fill('#del_t','delete'); await B(a,'Delete my account').click(); await expect(a.locator('.hello')).to_be_visible(); await expect(a.locator('.toast')).to_contain_text('deleted'); print('amy left:',sql("select count(*) from auth.users where email='amy@t.uk'"))
         await z.locator('.page [aria-label=Back]').click(); await B(z,'From testers').click(); await shot(z,'63-feedback'); await z.locator('.page [aria-label=Back]').click(); await B(z,'Word filter').click(); await shot(z,'64-words'); await z.locator('.page [aria-label=Back]').click(); await z.locator('#tabs button',has_text='Meet').click(); await B(z,'Who you see').click(); await shot(z,'65-filters'); await z.locator('.sheet [aria-label=Close]').click(); await z.context.set_offline(True); await z.locator('#tabs button',has_text='Waves').click(); await expect(z.locator('.toast')).to_contain_text('No connection'); await z.context.set_offline(False); await z.go_back() if False else None; await b.close()
     print('PROBLEMS',len(errs)); [print(e) for e in errs]
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())
